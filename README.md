@@ -6,9 +6,9 @@ An immersive, projector-first illustrated exhibition about the Geographical Indi
 
 - Production site: https://varanasi-gi-tags.vercel.app/
 - Direct presentation: https://varanasi-gi-tags.vercel.app/presentation.html
-- Legacy image-source page: https://varanasi-gi-tags.vercel.app/index.html (retained to reuse the original embedded imagery; use the root presentation for the current verified GI collection)
+- Legacy reference page: https://varanasi-gi-tags.vercel.app/index.html (older long-form version; not required by the immersive deck)
 
-The root URL opens the presentation deck. Vercel deploys updates automatically from the `main` branch. The older `index.html` is retained as the source of the original embedded images; its earlier written GI summary has not been revised, so use the presentation deck and its linked IP India records for current GI status.
+The root URL opens the presentation deck. Vercel deploys updates automatically from the `main` branch. The immersive deck is self-contained and no longer depends on the legacy `index.html`. Its original inline SVG artwork is interpretive rather than documentary. Use the presentation deck and its linked IP India records for current GI status.
 
 ## Projector setup
 
