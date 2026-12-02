@@ -10,6 +10,8 @@ An immersive, projector-first illustrated exhibition about the Geographical Indi
 
 The root URL opens the presentation deck. Vercel deploys updates automatically from the `main` branch. The immersive deck is self-contained and no longer depends on the legacy `index.html`. Its original inline SVG artwork is interpretive rather than documentary. Use the presentation deck and its linked IP India records for current GI status.
 
+- Sources and acknowledgements: https://varanasi-gi-tags.vercel.app/sources.html
+
 ## Projector setup
 
 1. Connect the laptop to the projector.
