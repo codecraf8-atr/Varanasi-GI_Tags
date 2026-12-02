@@ -36,8 +36,8 @@ h3{font-size:clamp(22px,2vw,32px);line-height:1.08;margin:0 0 10px}
 .stat strong{display:block;color:var(--gold);font:clamp(27px,3vw,43px) var(--serif);margin-bottom:4px}
 .stat span{font-size:clamp(12px,1vw,15px);color:var(--muted)}
 .panel{background:linear-gradient(145deg,#27212a,#19171b);border:1px solid var(--line);padding:clamp(18px,2vw,30px);border-radius:4px}
-.craftgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.craft{background:var(--panel);border:1px solid var(--line);padding:clamp(12px,1.4vw,20px);text-align:left;color:var(--ink);min-height:clamp(112px,15vh,160px);cursor:pointer;transition:.2s}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.filterbar button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;font-size:11px;cursor:pointer}.filterbar button.active,.filterbar button:hover{border-color:var(--gold);color:var(--gold);background:#30242b}\n.craftgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.craft{background:var(--panel);border:1px solid var(--line);padding:clamp(12px,1.4vw,20px);text-align:left;color:var(--ink);min-height:clamp(94px,12vh,132px);cursor:pointer;transition:.2s}
 .craft:hover,.craft:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none;background:#30242b}
 .craft small{display:block;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;font-size:10px;margin-bottom:10px}
 .craft b{display:block;font:clamp(17px,1.5vw,23px)/1.12 var(--serif);margin-bottom:8px}
@@ -115,10 +115,10 @@ body.notes-mode .notesview{display:block}
 <section class="slide" data-title="The registered craft collection">
  <div class="topline"><span>02 / A city of signatures</span><span>Tap a craft to explore</span></div>
  <div class="slidebody">
-  <div class="kicker">Registered GI crafts associated with Varanasi</div><h2>Heritage with a registered name.</h2>
-  <p class="bodycopy" style="margin-bottom:18px">Select a card to see its official registry reference. Registration identifiers are more reliable than informal labels or approximate dates.</p>
-  <div class="craftgrid" id="craftGrid"></div>
-  <p class="bodycopy" style="font-size:12px;margin-top:14px">Banaras Metal Casting is also a craft tradition, but is not included here as a separately verified registered GI entry.</p>
+  <div class="kicker">17 registered GI entries associated with Varanasi</div><h2>Heritage with a registered name.</h2>
+  <p class="bodycopy" style="margin-bottom:14px">Explore the collection by category. Select any card to open its official IP India registry record.</p>
+  <div class="filterbar" id="craftFilters"></div><div class="craftgrid" id="craftGrid"></div>
+  <p class="bodycopy" style="font-size:11px;margin-top:10px">Applications still under examination, including Banaras Zari (1161), Banaras Varakh (1160) and Banaras Clay Craft (1218), are not counted as registered entries here.</p>
  </div>
  <div class="footerline"><span>Official registry references linked in each craft</span><span>03 / 10</span></div>
 </section>
@@ -199,19 +199,28 @@ body.notes-mode .notesview{display:block}
 <iframe id="assetFrame" title="Image asset library" src="index.html" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-20px;top:-20px;opacity:0;pointer-events:none;border:0"></iframe>
 <script>
 const crafts=[
- {name:"Banaras Brocades and Sarees",id:"99",desc:"A celebrated handwoven textile tradition associated with silk, brocade structures and richly worked patterns.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99"},
- {name:"Varanasi Glass Beads",id:"177",desc:"Glass beads produced through specialised local skills in shaping, colouring and finishing.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/177"},
- {name:"Banaras Gulabi Meenakari Craft",id:"397",desc:"Metal decorated with enamel, recognised for its distinctive pink visual vocabulary and fine workmanship.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397"},
- {name:"Banaras Metal Repoussé Craft",id:"398",desc:"Decorative metalwork shaped through relief hammering and repoussé techniques.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/398"},
- {name:"Varanasi Wooden Lacquerware and Toys",id:"457",desc:"Turned wooden forms finished with lacquer, colour and traditional decorative details.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/457"},
- {name:"Varanasi Soft Stone Jali Work",id:"556",desc:"Delicate stone screens and lattice patterns carved with remarkable precision.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/556"},
- {name:"Banaras Zardozi",id:"620",desc:"Ornamental needlework using metallic threads and detailed surface embellishment.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/620"},
- {name:"Banaras Wood Carving",id:"623",desc:"Carved wooden forms carrying the decorative vocabulary of the region. This craft is listed as a registered GI in the IP India registry.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/623"}
+ {name:"Banaras Brocades and Sarees",id:"99",category:"Crafts",desc:"A celebrated handwoven textile tradition associated with silk, brocade structures and richly worked patterns.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99"},
+ {name:"Varanasi Glass Beads",id:"177",category:"Crafts",desc:"Glass beads produced through specialised local skills in shaping, colouring and finishing.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/177"},
+ {name:"Banaras Gulabi Meenakari Craft",id:"397",category:"Crafts",desc:"Metal decorated with enamel, recognised for its distinctive pink visual vocabulary and fine workmanship.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397"},
+ {name:"Banaras Metal Repoussé Craft",id:"398",category:"Crafts",desc:"Decorative metalwork shaped through relief hammering and repoussé techniques.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/398"},
+ {name:"Varanasi Wooden Lacquerware and Toys",id:"457",category:"Crafts",desc:"Turned wooden forms finished with lacquer, colour and traditional decorative details.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/457"},
+ {name:"Varanasi Soft Stone Jali Work",id:"556",category:"Crafts",desc:"Delicate stone screens and lattice patterns carved with remarkable precision.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/556"},
+ {name:"Banaras Zardozi",id:"620",category:"Crafts",desc:"Ornamental needlework using metallic threads and detailed surface embellishment.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/620"},
+ {name:"Banaras Wood Carving",id:"623",category:"Crafts",desc:"Carved wooden forms carrying the decorative vocabulary of the region.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/623"},
+ {name:"Banaras Hand Block Print",id:"624",category:"Crafts",desc:"Hand block printing tradition associated with Varanasi producers and registered authorised users.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/624"},
+ {name:"Banaras Metal Casting Craft",id:"923",category:"Crafts",desc:"Metal casting tradition registered as a Banaras handicraft GI.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/923"},
+ {name:"Banaras Tabla",id:"822",category:"Music",desc:"The Banaras tabla tradition, a recognised musical-instrument GI associated with Varanasi.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/822"},
+ {name:"Banaras Shehnai",id:"924",category:"Music",desc:"The Banaras shehnai tradition, registered as a musical-instrument GI.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/924"},
+ {name:"Banaras Pan (Betel Leaf)",id:"730",category:"Food & agriculture",desc:"A Varanasi-associated agricultural GI for Banaras pan (betel leaf).",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/730"},
+ {name:"Banaras Lal Bharwamirch",id:"823",category:"Food & agriculture",desc:"The registered Banaras red pickle chilli agricultural product.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/823"},
+ {name:"Banaras Lal Peda",id:"859",category:"Food & agriculture",desc:"A registered Varanasi-associated traditional sweet in the food-stuff category.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/859"},
+ {name:"Banaras Tirangi Barfi",id:"941",category:"Food & agriculture",desc:"A registered Banaras sweet recognised as a food-stuff GI.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/941"},
+ {name:"Banaras Thandai",id:"1000",category:"Food & agriculture",desc:"Banaras Thandai, registered as a beverage GI associated with Varanasi.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1000"}
 ];
 const notes=[
 ["01 · Opening","Welcome everyone. Today we are exploring how the identity of Varanasi is carried through its crafts. A GI tag is one way of recognising the connection between a product, its place and the people who make it."],
 ["02 · What is a GI?","Explain the link between a product's quality, reputation or other characteristic and its geographical origin. In India, GI registration is governed by the 1999 Act. A GI is a collective right, not an individual brand."],
-["03 · Registered craft collection","Introduce the eight registered craft entries shown. Point out that each card opens its official IP India application record. Avoid giving registration years from memory; the registry records include separate filing, availability and certificate dates."],
+["03 · Registered GI collection","Introduce the 17 registered Varanasi-associated entries across crafts, food and agriculture, and musical instruments. Each card opens its official IP India record. Applications still under examination are kept separate from registered products."],
 ["04 · Geography","Explain that the cited GI registry records identify Uttar Pradesh as the geographical area. Varanasi is the craft identity highlighted in this exhibition. The graphic is schematic, not a legal boundary map or artisan-cluster map."],
 ["05 · Gulabi Meenakari","Define Meenakari as enamelling on metal. Gulabi means pink. The GI Registry records application 397 as Banaras Gulabi Meenakari Craft, registered, with certificate date 23 March 2015."],
 ["06 · The making","Walk through the six simplified stages. Explain that exact methods and order can vary with the object, materials and workshop. Focus on the artisan's control, precision and repeated firing where required."],
@@ -238,7 +247,15 @@ const slides=[...document.querySelectorAll(".slide")];
 function showSlide(i){index=Math.max(0,Math.min(slides.length-1,i));try{localStorage.setItem("varanasiSlideIndex",String(index))}catch(e){}slides.forEach((s,n)=>s.classList.toggle("active",n===index));document.getElementById("counter").textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");document.getElementById("bar").style.width=((index+1)/slides.length*100)+"%";if(channel)channel.postMessage({type:"slide",index});renderNotes();document.title=slides[index].dataset.title+" | The Living Legacy of Banaras"}
 function next(){showSlide(index+1)}function prev(){showSlide(index-1)}
 document.getElementById("next").onclick=next;document.getElementById("prev").onclick=prev;
-function renderCrafts(){document.getElementById("craftGrid").innerHTML=crafts.map((c,i)=>'<button class="craft" data-craft="'+i+'"><small>Registered GI · App. '+c.id+'</small><b>'+c.name+'</b><span>Explore registry details ↗</span></button>').join("");document.querySelectorAll("[data-craft]").forEach(b=>b.onclick=()=>openCraft(crafts[+b.dataset.craft]))}
+let craftCategory="Crafts";
+function renderCrafts(){
+ const cats=["Crafts","Food & agriculture","Music"];
+ document.getElementById("craftFilters").innerHTML=cats.map(cat=>'<button class="'+(cat===craftCategory?"active":"")+'" data-category="'+cat+'">'+cat+'</button>').join("");
+ document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{craftCategory=b.dataset.category;renderCrafts()});
+ const visible=crafts.filter(c=>c.category===craftCategory);
+ document.getElementById("craftGrid").innerHTML=visible.map(c=>'<button class="craft" data-craft="'+c.id+'"><small>Registered GI · App. '+c.id+'</small><b>'+c.name+'</b><span>Explore registry details ↗</span></button>').join("");
+ document.querySelectorAll("[data-craft]").forEach(b=>b.onclick=()=>openCraft(crafts.find(c=>c.id===b.dataset.craft)));
+}
 function openCraft(c){document.getElementById("modalTitle").textContent=c.name;document.getElementById("modalDesc").textContent=c.desc;document.getElementById("modalMeta").textContent="GI application number "+c.id+" · Status: registered · Category: handicraft · Geographical area: Uttar Pradesh (as recorded in the registry).";document.getElementById("modalLink").href=c.url;document.getElementById("craftModal").classList.add("open")}
 document.getElementById("modalClose").onclick=()=>document.getElementById("craftModal").classList.remove("open");
 document.getElementById("craftModal").addEventListener("click",e=>{if(e.target.id==="craftModal")e.currentTarget.classList.remove("open")});
