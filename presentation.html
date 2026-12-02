@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111014">
+<meta name="description" content="A projector-first exhibition exploring the registered GI crafts and living heritage of Varanasi.">
+<title>The Living Legacy of Banaras | Exhibition</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--bg:#111014;--panel:#1b181d;--panel2:#242027;--ink:#f8f0e7;--muted:#c4b5a9;--gold:#d7b477;--pink:#e58c9f;--wine:#6c243b;--line:#51404a;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+button{font:inherit}a{color:inherit}
+.deck{height:100dvh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,4vw,58px) clamp(24px,6vw,92px) clamp(20px,3vw,40px);opacity:0;visibility:hidden;transform:translateX(2.2%);transition:opacity .45s ease,transform .55s ease,visibility .45s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(9px,.8vw,12px);color:var(--gold)}
+.topline .brand{display:flex;align-items:center;gap:12px}.seal{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:13px;letter-spacing:0;color:var(--pink)}
+.slidebody{align-self:center;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.22em;font-size:clamp(10px,.95vw,14px);font-weight:700;margin-bottom:16px}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:500}
+h1{font-size:clamp(58px,8.5vw,132px);line-height:.94;letter-spacing:-.045em;max-width:1000px;margin:0 0 24px}
+h1 em{display:block;color:var(--pink);font-weight:400}
+h2{font-size:clamp(38px,5.2vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 0 20px}
+h3{font-size:clamp(22px,2vw,32px);line-height:1.08;margin:0 0 10px}
+.lead{font:clamp(19px,2.1vw,30px)/1.35 var(--serif);color:#e8d8cb;max-width:850px}
+.bodycopy{font-size:clamp(14px,1.25vw,19px);line-height:1.55;color:var(--muted);max-width:850px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center}
+.heroart{height:min(62vh,660px);min-height:260px;position:relative;border-radius:48% 48% 5px 5px;overflow:hidden;border:1px solid #806348;box-shadow:0 30px 90px #0009}
+.heroart img,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.heroart:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#140d14aa,transparent 65%)}
+.heroart figcaption{position:absolute;z-index:1;bottom:24px;left:24px;color:white;font:italic 23px var(--serif)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{border-top:1px solid var(--line);padding:16px 0}
+.stat strong{display:block;color:var(--gold);font:clamp(27px,3vw,43px) var(--serif);margin-bottom:4px}
+.stat span{font-size:clamp(12px,1vw,15px);color:var(--muted)}
+.panel{background:linear-gradient(145deg,#27212a,#19171b);border:1px solid var(--line);padding:clamp(18px,2vw,30px);border-radius:4px}
+.craftgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.craft{background:var(--panel);border:1px solid var(--line);padding:clamp(12px,1.4vw,20px);text-align:left;color:var(--ink);min-height:clamp(112px,15vh,160px);cursor:pointer;transition:.2s}
+.craft:hover,.craft:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none;background:#30242b}
+.craft small{display:block;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;font-size:10px;margin-bottom:10px}
+.craft b{display:block;font:clamp(17px,1.5vw,23px)/1.12 var(--serif);margin-bottom:8px}
+.craft span{font-size:11px;color:var(--muted)}
+.photo{height:clamp(240px,48vh,510px);overflow:hidden;border:1px solid var(--line);background:#2a2028}
+.factbox{border-left:2px solid var(--pink);padding:16px 22px;background:#211b21;color:#e5d8d1;font:italic clamp(18px,1.8vw,25px)/1.35 var(--serif)}
+.processbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}
+.stepnum{font:clamp(58px,8vw,112px) var(--serif);color:var(--pink);line-height:1}
+.steptrack{display:flex;gap:8px;margin:22px 0 14px}
+.steptrack button{flex:1;border:1px solid var(--line);height:8px;background:#332a32;cursor:pointer;padding:0}
+.steptrack button.active{background:var(--gold);border-color:var(--gold)}
+.stepcontrols{display:flex;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--ink);padding:12px 18px;cursor:pointer;border-radius:2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.btn.primary{background:var(--gold);color:#211914}
+.btn:hover{background:var(--pink);border-color:var(--pink);color:#20151a}
+.pill{display:inline-flex;align-items:center;border:1px solid #7b684f;color:var(--gold);padding:6px 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-radius:30px;margin:4px 6px 4px 0}
+.mapline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:24px 0}
+.mapnode{background:var(--panel);border:1px solid var(--line);padding:24px 12px;text-align:center}
+.mapnode b{display:block;font:clamp(20px,2vw,30px) var(--serif);color:var(--gold)}
+.mapnode small{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.arrow{font-size:24px;color:var(--pink)}
+.challengegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.challengegrid .panel h3{color:var(--pink)}
+.challengegrid ul{margin:0;padding-left:18px;color:var(--muted);font-size:clamp(13px,1.1vw,16px);line-height:1.65}
+.quiz{max-width:960px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.answer{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:18px;text-align:left;cursor:pointer;font-size:clamp(14px,1.2vw,18px)}
+.answer:hover,.answer.selected{border-color:var(--gold);background:#33242c}
+.feedback{min-height:32px;color:var(--gold);margin-top:16px;font-size:14px}
+.footerline{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#9e8d83;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:3px;background:#382d34;position:absolute;bottom:0;left:0;right:0}.progress span{height:100%;width:10%;display:block;background:var(--pink);transition:width .35s}
+.controls{position:absolute;right:clamp(22px,4vw,58px);bottom:clamp(48px,5vw,72px);display:flex;gap:8px;z-index:10}
+.control{width:46px;height:46px;border:1px solid #766052;background:#1d181d;color:var(--ink);font-size:20px;cursor:pointer}
+.control:hover{background:var(--gold);color:#211914}
+.counter{position:absolute;right:clamp(22px,4vw,58px);top:clamp(22px,4vw,58px);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.modal{position:absolute;inset:0;z-index:20;background:#09080beF;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}.modalcard{width:min(760px,100%);max-height:85vh;overflow:auto;background:#211b21;border:1px solid var(--gold);padding:clamp(22px,4vw,42px);position:relative}
+.modalcard .close{position:absolute;right:16px;top:14px;background:none;border:0;color:white;font-size:28px;cursor:pointer}
+.modalcard p{color:var(--muted);line-height:1.6}.modalcard a{color:var(--gold)}
+.notesview{display:none;height:100dvh;overflow:auto;background:#171419;padding:28px}
+.notesview h1{font-size:34px}.notesview .noteitem{padding:18px;border-bottom:1px solid var(--line)}.notesview .noteitem.active{border-left:3px solid var(--pink);background:#241e25}
+.notesview .noteitem small{color:var(--gold);letter-spacing:.14em}.notesview .noteitem p{color:var(--muted);line-height:1.5;margin:8px 0 0}
+.notesview .notice{padding:14px;background:#30252a;color:#f0d4c5;font-size:13px;margin-bottom:20px}
+.notesview .notecontrols{position:sticky;top:0;background:#171419;padding:10px 0;display:flex;justify-content:space-between;z-index:2}
+body.notes-mode .deck,body.notes-mode .controls,body.notes-mode .counter{display:none}
+body.notes-mode .notesview{display:block}
+@media(max-width:900px){.hero,.grid2,.processbox{grid-template-columns:1fr}.heroart{display:none}.craftgrid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.slide{padding:22px 24px 68px}.slidebody{overflow:auto;justify-content:center}.controls{bottom:14px}.counter{top:18px}.challengegrid{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:52px}h2{font-size:36px}.craftgrid{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.mapline{gap:4px}.mapnode{padding:14px 5px}.mapnode b{font-size:18px}.arrow{font-size:15px}.footerline{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="slide active" data-title="The Living Legacy">
+ <div class="topline"><div class="brand"><span class="seal">काशी</span><span>GI Heritage of Varanasi</span></div><span>An exhibition of place, people & craft</span></div>
+ <div class="slidebody hero">
+  <div><div class="kicker">Kashi · Banaras · Varanasi</div><h1>The Living <em>Legacy</em> of Banaras</h1><p class="lead">Where geography becomes heritage.</p><p class="bodycopy">A journey through the crafts, people and traditions that give Varanasi its distinctive identity.</p><span class="pill">Projector edition · 16:9</span></div>
+  <figure class="heroart"><img data-art="meenakari" alt="Gulabi Meenakari craft"><figcaption>A city. A craft. A legacy.</figcaption></figure>
+ </div>
+ <div class="footerline"><span>GI Tags of Varanasi</span><span>Press → to begin</span></div>
+</section>
+<section class="slide" data-title="What is a GI?">
+ <div class="topline"><span>01 / The idea</span><span>Place gives identity</span></div>
+ <div class="slidebody">
+  <div class="kicker">A name connected to a place</div><h2>What is a Geographical Indication?</h2>
+  <p class="lead">A GI identifies goods whose quality, reputation or other characteristic is essentially linked to their geographical origin.</p>
+  <div class="grid3" style="margin-top:28px">
+   <div class="stat"><strong>ORIGIN</strong><span>The product is associated with a defined geographical area.</span></div>
+   <div class="stat"><strong>KNOW-HOW</strong><span>Local skills, methods or natural factors contribute to its identity.</span></div>
+   <div class="stat"><strong>PROTECTION</strong><span>Registration helps prevent misleading or unauthorised use of the GI name.</span></div>
+  </div>
+  <p class="bodycopy" style="margin-top:22px">In India, GI registration is governed by the Geographical Indications of Goods (Registration and Protection) Act, 1999. A GI is a collective right for eligible producers, not a personal brand.</p>
+ </div>
+ <div class="footerline"><span>GI is a link between product and place</span><span>02 / 10</span></div>
+</section>
+<section class="slide" data-title="The registered craft collection">
+ <div class="topline"><span>02 / A city of signatures</span><span>Tap a craft to explore</span></div>
+ <div class="slidebody">
+  <div class="kicker">Registered GI crafts associated with Varanasi</div><h2>Heritage with a registered name.</h2>
+  <p class="bodycopy" style="margin-bottom:18px">Select a card to see its official registry reference. Registration identifiers are more reliable than informal labels or approximate dates.</p>
+  <div class="craftgrid" id="craftGrid"></div>
+  <p class="bodycopy" style="font-size:12px;margin-top:14px">Banaras Metal Casting is also a craft tradition, but is not included here as a separately verified registered GI entry.</p>
+ </div>
+ <div class="footerline"><span>Official registry references linked in each craft</span><span>03 / 10</span></div>
+</section>
+<section class="slide" data-title="The geography of heritage">
+ <div class="topline"><span>03 / Geography</span><span>Origin is part of the story</span></div>
+ <div class="slidebody">
+  <div class="kicker">From the wider map to a specific identity</div><h2>Where heritage lives.</h2>
+  <p class="bodycopy">The registry records the geographical area for these Varanasi-associated GIs as Uttar Pradesh. The district and craft names tell a more specific story about the region's making traditions.</p>
+  <div class="mapline"><div class="mapnode"><b>India</b><small>Country</small></div><span class="arrow">→</span><div class="mapnode"><b>Uttar Pradesh</b><small>Registered area in cited records</small></div><span class="arrow">→</span><div class="mapnode"><b>Varanasi</b><small>Craft identity</small></div></div>
+  <div class="factbox">A GI is not just a pin on a map. It is the relationship between a place, its producers and the reputation built over time.</div>
+  <p class="bodycopy" style="font-size:12px;margin-top:14px">This is a schematic locator, not a map of legal boundaries or individual artisan clusters.</p>
+ </div>
+ <div class="footerline"><span>Geography · knowledge · community</span><span>04 / 10</span></div>
+</section>
+<section class="slide" data-title="Gulabi Meenakari">
+ <div class="topline"><span>04 / The featured craft</span><span>Application 397</span></div>
+ <div class="slidebody grid2">
+  <div><div class="kicker">Banaras Gulabi Meenakari Craft</div><h2>Colour made permanent.</h2><p class="lead">A delicate art of decorating metal with enamel, patience and precision.</p><p class="bodycopy">“Gulabi” means pink. The rose-pink enamel is a signature visual feature of this Banaras craft, often combined with fine outlines, floral details and contrasting colours.</p><div class="stat"><strong>23 MAR 2015</strong><span>Certificate date recorded by the GI Registry for application 397.</span></div><a class="pill" href="https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397" target="_blank" rel="noopener">Open official registry ↗</a></div>
+  <figure class="photo"><img data-art="gulabi" alt="Pink enamel Meenakari detail"></figure>
+ </div>
+ <div class="footerline"><span>Banaras Gulabi Meenakari Craft · Registered handicraft GI</span><span>05 / 10</span></div>
+</section>
+<section class="slide" data-title="How it is made">
+ <div class="topline"><span>05 / The making</span><span>Explore the six stages</span></div>
+ <div class="slidebody processbox">
+  <div><div class="kicker">From metal to Meena</div><div class="stepnum" id="stepNum">01</div><h2 id="stepTitle">Prepare the base</h2><p class="lead" id="stepDesc">A suitable metal base is selected, shaped and cleaned so it can receive the design and enamel.</p><div class="steptrack" id="stepTrack"></div><div class="stepcontrols"><button class="btn" id="stepPrev">← Previous</button><button class="btn primary" id="stepNext">Next stage →</button></div></div>
+  <div class="photo"><img data-art="process" alt="Meenakari craft process"></div>
+ </div>
+ <div class="footerline"><span>Exact methods can vary by object and workshop</span><span>06 / 10</span></div>
+</section>
+<section class="slide" data-title="The people behind the craft">
+ <div class="topline"><span>06 / The makers</span><span>Skill is learned by doing</span></div>
+ <div class="slidebody grid2">
+  <figure class="photo"><img data-art="artisans" alt="Artisan hands working on craft"></figure>
+  <div><div class="kicker">The human knowledge behind the object</div><h2>Heritage lives in hands.</h2><p class="lead">A craft survives when people can practise it, teach it and earn a dignified living from it.</p><p class="bodycopy">An artisan learns how materials behave, how colours respond to heat, how much pressure a tool needs and when a detail is finished. This knowledge grows through observation, repetition and years of practice.</p><div class="factbox">Protecting a craft means recognising the people who make it possible, not only the objects they produce.</div></div>
+ </div>
+ <div class="footerline"><span>People · practice · transmission</span><span>07 / 10</span></div>
+</section>
+<section class="slide" data-title="Challenges and the future">
+ <div class="topline"><span>07 / Protection & possibility</span><span>Recognition is a beginning</span></div>
+ <div class="slidebody">
+  <div class="kicker">What helps a living tradition continue?</div><h2>Challenges today. Possibilities tomorrow.</h2>
+  <div class="challengegrid">
+   <div class="panel"><h3>Challenges</h3><ul><li>Imitations and misleading claims can confuse buyers.</li><li>Time-intensive handwork competes with faster, lower-cost production.</li><li>Consumers may not see the labour and skill behind an object.</li><li>Young makers need viable pathways into traditional crafts.</li></ul></div>
+   <div class="panel"><h3>What can help</h3><ul><li>GI awareness, authorised-user participation and traceability.</li><li>Fair market access and informed buyers.</li><li>Apprenticeships and intergenerational skill sharing.</li><li>Thoughtful design innovation that respects defining techniques.</li></ul></div>
+  </div>
+  <p class="bodycopy" style="margin-top:20px">A GI is a legal tool, not a complete solution. Its promise is realised when recognition supports makers, informed buyers and continuity.</p>
+ </div>
+ <div class="footerline"><span>From recognition to real opportunity</span><span>08 / 10</span></div>
+</section>
+<section class="slide" data-title="Visitor knowledge challenge">
+ <div class="topline"><span>08 / Your turn</span><span>Three quick questions</span></div>
+ <div class="slidebody quiz">
+  <div class="kicker">GI knowledge challenge</div><h2 id="quizQuestion">What does a GI connect?</h2><p class="bodycopy" id="quizSub">Choose the best answer.</p>
+  <div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="btn" id="quizNext" style="display:none">Next question →</button>
+ </div>
+ <div class="footerline"><span>Learn by exploring</span><span>09 / 10</span></div>
+</section>
+<section class="slide" data-title="The living legacy">
+ <div class="topline"><span>09 / The larger meaning</span><span>Kashi · Banaras · Varanasi</span></div>
+ <div class="slidebody hero">
+  <div><div class="kicker">Origin · knowledge · community</div><h2>More than a product. A living legacy.</h2><p class="lead">A GI protects a relationship: between a name and a place, a product and its reputation, a tradition and the people who sustain it.</p><p class="bodycopy">The next chapter of Varanasi's heritage depends on valuing the makers as much as the masterpieces.</p><h3 style="color:var(--gold);margin-top:26px">Thank you.</h3></div>
+  <figure class="heroart"><img data-art="treasures" alt="Traditional craft objects"><figcaption>Some traditions are lovingly carried forward.</figcaption></figure>
+ </div>
+ <div class="footerline"><span>The Living Legacy of Banaras</span><span>10 / 10</span></div>
+</section>
+<div class="counter" id="counter">01 / 10</div>
+<div class="controls"><button class="control" id="prev" aria-label="Previous slide" title="Previous (←)">←</button><button class="control" id="next" aria-label="Next slide" title="Next (→)">→</button></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="modal" id="craftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalcard"><button class="close" id="modalClose" aria-label="Close">×</button><div class="kicker" id="modalKicker">Registered GI</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><p id="modalMeta"></p><a id="modalLink" target="_blank" rel="noopener">Open official registry record ↗</a></div></div>
+</div>
+<div class="notesview" id="notesView">
+ <div class="notecontrols"><b>Presenter notes · The Living Legacy of Banaras</b><button class="btn" id="notesClose">Close notes</button></div>
+ <div class="notice">Private notes view. For genuinely private notes, use an extended desktop: keep this window on the laptop and the presentation window on the projector. Mirroring the laptop screen will show these notes to the audience.</div>
+ <div id="notesList"></div>
+</div>
+<iframe id="assetFrame" title="Image asset library" src="index.html" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-20px;top:-20px;opacity:0;pointer-events:none;border:0"></iframe>
+<script>
+const crafts=[
+ {name:"Banaras Brocades and Sarees",id:"99",desc:"A celebrated handwoven textile tradition associated with silk, brocade structures and richly worked patterns.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99"},
+ {name:"Varanasi Glass Beads",id:"177",desc:"Glass beads produced through specialised local skills in shaping, colouring and finishing.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/177"},
+ {name:"Banaras Gulabi Meenakari Craft",id:"397",desc:"Metal decorated with enamel, recognised for its distinctive pink visual vocabulary and fine workmanship.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397"},
+ {name:"Banaras Metal Repoussé Craft",id:"398",desc:"Decorative metalwork shaped through relief hammering and repoussé techniques.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/398"},
+ {name:"Varanasi Wooden Lacquerware and Toys",id:"457",desc:"Turned wooden forms finished with lacquer, colour and traditional decorative details.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/457"},
+ {name:"Varanasi Soft Stone Jali Work",id:"556",desc:"Delicate stone screens and lattice patterns carved with remarkable precision.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/556"},
+ {name:"Banaras Zardozi",id:"620",desc:"Ornamental needlework using metallic threads and detailed surface embellishment.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/620"},
+ {name:"Banaras Wood Carving",id:"623",desc:"Carved wooden forms carrying the decorative vocabulary of the region. This craft is listed as a registered GI in the IP India registry.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/623"}
+];
+const notes=[
+["01 · Opening","Welcome everyone. Today we are exploring how the identity of Varanasi is carried through its crafts. A GI tag is one way of recognising the connection between a product, its place and the people who make it."],
+["02 · What is a GI?","Explain the link between a product's quality, reputation or other characteristic and its geographical origin. In India, GI registration is governed by the 1999 Act. A GI is a collective right, not an individual brand."],
+["03 · Registered craft collection","Introduce the eight registered craft entries shown. Point out that each card opens its official IP India application record. Avoid giving registration years from memory; the registry records include separate filing, availability and certificate dates."],
+["04 · Geography","Explain that the cited GI registry records identify Uttar Pradesh as the geographical area. Varanasi is the craft identity highlighted in this exhibition. The graphic is schematic, not a legal boundary map or artisan-cluster map."],
+["05 · Gulabi Meenakari","Define Meenakari as enamelling on metal. Gulabi means pink. The GI Registry records application 397 as Banaras Gulabi Meenakari Craft, registered, with certificate date 23 March 2015."],
+["06 · The making","Walk through the six simplified stages. Explain that exact methods and order can vary with the object, materials and workshop. Focus on the artisan's control, precision and repeated firing where required."],
+["07 · The makers","Bring the focus back to people. Skills are transmitted through observation, practice and years of experience. Protecting heritage means making it possible for artisans to continue and teach their work."],
+["08 · Challenges","Distinguish legal recognition from the practical survival of a craft. Buyers, fair prices, market access, training and careful innovation all matter."],
+["09 · Knowledge challenge","Invite the audience to answer the three short questions. Use any wrong answer as a chance to reinforce the meaning of GI and the Gulabi Meenakari registration."],
+["10 · Closing","Summarise the three relationships: origin, knowledge and community. Thank the audience and invite them to value the people and processes behind handmade heritage."]
+];
+const steps=[
+["Prepare the base","A suitable metal base is selected, shaped and cleaned so it can receive the design and enamel."],
+["Design the pattern","The artisan plans the composition, often drawing on floral, bird, geometric or traditional motifs."],
+["Engrave and outline","Fine outlines and recessed areas are prepared to guide the enamel and define the pattern."],
+["Apply the enamel","Powdered enamel colours are carefully placed into the prepared areas using fine tools and brushes."],
+["Fire the piece","Controlled kiln firing fuses the enamel to the metal. Some pieces require repeated firing stages."],
+["Finish and polish","The piece is cooled, refined and polished to reveal its colour, detail and lustre."]
+];
+const questions=[
+ {q:"What does a Geographical Indication connect?",sub:"Choose the best answer.",a:["A product and its geographical origin","A product and a celebrity","A product and its retail price","A product and its packaging"],correct:0,why:"Correct. A GI links a product's quality, reputation or characteristic to its geographical origin."},
+ {q:"Which GI Registry application is Banaras Gulabi Meenakari Craft?",sub:"Think back to the featured craft.",a:["177","237","397","623"],correct:2,why:"Correct. Application 397 is Banaras Gulabi Meenakari Craft."},
+ {q:"What does “Gulabi” mean?",sub:"A small language clue.",a:["Gold","Pink","Blue","Silver"],correct:1,why:"Correct. Gulabi means pink, the signature shade associated with this craft."}
+];
+let index=0,stepIndex=0,quizIndex=0,score=0,quizAnswered=false,channel=null;
+const slides=[...document.querySelectorAll(".slide")];
+function showSlide(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle("active",n===index));document.getElementById("counter").textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");document.getElementById("bar").style.width=((index+1)/slides.length*100)+"%";if(channel)channel.postMessage({type:"slide",index});renderNotes();document.title=slides[index].dataset.title+" | The Living Legacy of Banaras"}
+function next(){showSlide(index+1)}function prev(){showSlide(index-1)}
+document.getElementById("next").onclick=next;document.getElementById("prev").onclick=prev;
+function renderCrafts(){document.getElementById("craftGrid").innerHTML=crafts.map((c,i)=>'<button class="craft" data-craft="'+i+'"><small>Registered GI · App. '+c.id+'</small><b>'+c.name+'</b><span>Explore registry details ↗</span></button>').join("");document.querySelectorAll("[data-craft]").forEach(b=>b.onclick=()=>openCraft(crafts[+b.dataset.craft]))}
+function openCraft(c){document.getElementById("modalTitle").textContent=c.name;document.getElementById("modalDesc").textContent=c.desc;document.getElementById("modalMeta").textContent="GI application number "+c.id+" · Status: registered · Category: handicraft · Geographical area: Uttar Pradesh (as recorded in the registry).";document.getElementById("modalLink").href=c.url;document.getElementById("craftModal").classList.add("open")}
+document.getElementById("modalClose").onclick=()=>document.getElementById("craftModal").classList.remove("open");
+document.getElementById("craftModal").addEventListener("click",e=>{if(e.target.id==="craftModal")e.currentTarget.classList.remove("open")});
+function renderStep(){const s=steps[stepIndex];document.getElementById("stepNum").textContent=String(stepIndex+1).padStart(2,"0");document.getElementById("stepTitle").textContent=s[0];document.getElementById("stepDesc").textContent=s[1];document.getElementById("stepTrack").innerHTML=steps.map((x,i)=>'<button aria-label="Step '+(i+1)+'" class="'+(i===stepIndex?"active":"")+'" data-step="'+i+'"></button>').join("");document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{stepIndex=+b.dataset.step;renderStep()})}
+document.getElementById("stepPrev").onclick=()=>{stepIndex=(stepIndex+steps.length-1)%steps.length;renderStep()};
+document.getElementById("stepNext").onclick=()=>{stepIndex=(stepIndex+1)%steps.length;renderStep()};
+function renderQuiz(){const q=questions[quizIndex];quizAnswered=false;document.getElementById("quizQuestion").textContent=q.q;document.getElementById("quizSub").textContent=q.sub;document.getElementById("feedback").textContent="";document.getElementById("quizNext").style.display="none";document.getElementById("answers").innerHTML=q.a.map((a,i)=>'<button class="answer" data-answer="'+i+'">'+a+'</button>').join("");document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;const ok=+b.dataset.answer===q.correct;if(ok)score++;b.classList.add("selected");document.getElementById("feedback").textContent=(ok?"✓ ":"Not quite. ")+q.why;document.getElementById("quizNext").textContent=quizIndex===questions.length-1?"See your result":"Next question →";document.getElementById("quizNext").style.display="inline-block"})}
+document.getElementById("quizNext").onclick=()=>{if(quizIndex<questions.length-1){quizIndex++;renderQuiz()}else{document.getElementById("quizQuestion").textContent="You scored "+score+" out of "+questions.length;document.getElementById("quizSub").textContent="Thank you for exploring Varanasi's GI heritage.";document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="Remember: origin, knowledge and community.";document.getElementById("quizNext").style.display="none"}};
+function renderNotes(){const list=document.getElementById("notesList");list.innerHTML=notes.map((n,i)=>'<div class="noteitem '+(i===index?"active":"")+'"><small>'+n[0]+'</small><p>'+n[1]+'</p></div>').join("")}
+function openNotes(){const url=location.pathname+"?notes=1";const win=window.open(url,"varanasi-presenter-notes","width=460,height=800");if(!win)alert("Your browser blocked the notes window. Allow pop-ups for this site, then try again.")}
+if(location.search.includes("notes=1")){document.body.classList.add("notes-mode");document.getElementById("notesClose").onclick=()=>window.close();renderNotes();channel=("BroadcastChannel" in window)?new BroadcastChannel("varanasi-exhibition"):null;if(channel)channel.onmessage=e=>{if(e.data&&e.data.type==="slide"){index=e.data.index;renderNotes()}}}
+else{renderCrafts();renderStep();renderQuiz();channel=("BroadcastChannel" in window)?new BroadcastChannel("varanasi-exhibition"):null;document.getElementById("openNotes");}
+document.addEventListener("keydown",e=>{if(document.body.classList.contains("notes-mode"))return;if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();next()}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();prev()}else if(e.key==="Home"){e.preventDefault();showSlide(0)}else if(e.key==="End"){e.preventDefault();showSlide(slides.length-1)}else if(e.key==="Escape"){document.getElementById("craftModal").classList.remove("open")}else if(e.key.toLowerCase()==="n"){openNotes()}});
+document.querySelectorAll("[data-art]").forEach(img=>img.addEventListener("error",()=>{img.style.display="none"}));
+const frame=document.getElementById("assetFrame");
+frame.addEventListener("load",()=>{try{const doc=frame.contentDocument;const ids={meenakari:"img-meenakari",gulabi:"img-gulabi",process:"img-process",artisans:"img-artisans",treasures:"img-treasures"};Object.entries(ids).forEach(([key,id])=>{const source=doc.getElementById(id);const target=document.querySelector('[data-art="'+key+'"]');if(source&&target&&source.src)target.src=source.src})}catch(e){console.warn("Local image library unavailable",e)}});
+if(location.search.includes("notes=1"))document.getElementById("assetFrame").remove();
+else document.getElementById("assetFrame").style.display="none";
+</script>
+</body>
+</html>
