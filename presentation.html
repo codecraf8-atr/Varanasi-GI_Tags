@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111014">
-<meta name="description" content="A projector-first exhibition exploring the registered GI crafts and living heritage of Varanasi.">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="An immersive projector-first journey through the living GI heritage of Banaras, with original illustrations and an optional ambient soundscape.">
 <title>The Living Legacy of Banaras | Exhibition</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
@@ -86,6 +86,77 @@ body.notes-mode .notesview{display:block}
 @media(max-width:900px){.hero,.grid2,.processbox{grid-template-columns:1fr}.heroart{display:none}.craftgrid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.slide{padding:22px 24px 68px}.slidebody{overflow:auto;justify-content:center}.controls{bottom:14px}.counter{top:18px}.challengegrid{grid-template-columns:1fr}}
 @media(max-width:560px){h1{font-size:52px}h2{font-size:36px}.craftgrid{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.mapline{gap:4px}.mapnode{padding:14px 5px}.mapnode b{font-size:18px}.arrow{font-size:15px}.footerline{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* IMMERSIVE EXHIBITION LAYER */
+:root{--bg:#090d18;--panel:#151c2b;--panel2:#20283a;--ink:#fff7e9;--muted:#c5c5cf;--gold:#e8c47d;--pink:#ed9bb2;--wine:#692d4d;--line:#64536a;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+body{background:radial-gradient(ellipse at 78% 16%,#33233a 0,transparent 36%),radial-gradient(ellipse at 10% 85%,#142c3a 0,transparent 38%),#090d18}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:repeating-linear-gradient(115deg,transparent 0 17px,#e8c47d18 18px,#e8c47d18 19px,transparent 20px 38px);mix-blend-mode:screen}
+.deck{isolation:isolate;background:radial-gradient(ellipse at 50% 50%,#182234aa,transparent 70%)}
+.slide{padding:clamp(26px,4.2vw,68px) clamp(30px,6vw,104px) clamp(24px,3.5vw,48px);background:radial-gradient(ellipse at 88% 82%,#682d4b20,transparent 42%)}
+.slide:before{content:"";position:absolute;inset:7% 3%;border:1px solid #d8b77b20;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);z-index:-1}
+.slide:after{content:"";position:absolute;width:34vw;height:34vw;right:-15vw;top:-18vw;border:1px solid #e8c47d20;border-radius:50%;box-shadow:0 0 0 34px #e8c47d09,0 0 0 68px #e8c47d06;pointer-events:none;z-index:-1}
+.slide.active{animation:sceneIn .8s cubic-bezier(.2,.75,.2,1) both}
+@keyframes sceneIn{from{filter:blur(5px);opacity:0;transform:scale(1.018)}to{filter:blur(0);opacity:1;transform:scale(1)}}
+.topline{position:relative;z-index:1;color:#e8c47d;font-size:clamp(10px,.82vw,13px)}
+.seal{width:42px;height:42px;border-color:#e8c47d80;background:linear-gradient(145deg,#382b43,#141c2c);box-shadow:0 0 26px #ed9bb233;font-size:15px}
+.kicker{color:#f0a8bb}
+h1{font-size:clamp(66px,9.2vw,148px);text-shadow:0 10px 48px #0009}
+h2{font-size:clamp(42px,5.5vw,84px);text-shadow:0 8px 34px #0006}
+.lead{color:#f1e4d8}
+.bodycopy{color:#c9c5d0}
+.hero{grid-template-columns:1.12fr .88fr;gap:5vw}
+.heroart,.photo{position:relative;border:1px solid #d7b47770;background:linear-gradient(145deg,#1e2639,#3a263b);box-shadow:0 35px 110px #0009,inset 0 0 70px #e8c47d12;overflow:hidden}
+.heroart{height:min(68vh,730px);border-radius:48% 48% 7px 7px}
+.heroart:before,.photo:before{content:"";position:absolute;inset:12px;border:1px solid #e8c47d42;pointer-events:none;z-index:2}
+.heroart:after{background:linear-gradient(0deg,#080d18aa,transparent 58%)}
+.heroart figcaption{font-size:clamp(17px,1.5vw,24px);letter-spacing:.04em}
+.artwork{width:100%;height:100%;display:block}
+.artwork .gold{stroke:#e8c47d}.artwork .pink{stroke:#ed9bb2}.artwork .ivory{stroke:#f6e8d3}
+.stat{border-top-color:#b996614f}
+.stat strong{color:#e8c47d;letter-spacing:.02em}
+.panel,.mapnode,.craft,.answer{background:linear-gradient(145deg,#20283aee,#141b29ee);border-color:#76617a80;box-shadow:0 12px 36px #0003}
+.panel{backdrop-filter:blur(8px)}
+.craftgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.craft{position:relative;overflow:hidden;min-height:clamp(104px,13vh,150px);padding:clamp(13px,1.3vw,20px);border-radius:3px}
+.craft:after{content:"✧";position:absolute;right:12px;top:7px;color:#e8c47d40;font:38px var(--serif)}
+.craft b{max-width:90%;font-size:clamp(16px,1.38vw,22px)}
+.craft:hover,.craft:focus-visible{background:linear-gradient(145deg,#3b2b40,#1b2639);box-shadow:0 16px 40px #0006}
+.filterbar button{border-color:#76617a;color:#d8ced0;background:#141b29;padding:10px 16px}
+.filterbar button.active,.filterbar button:hover{background:#513047;color:#ffe9c3;border-color:#e8c47d}
+.photo{height:clamp(280px,52vh,570px);border-radius:3px}
+.photo .artwork{position:relative;z-index:1}
+.factbox{background:linear-gradient(100deg,#3b2639aa,#182438aa);border-left:2px solid #ed9bb2;color:#f4e8df;box-shadow:0 15px 40px #0003}
+.mapnode{border-radius:3px;padding:clamp(18px,2.4vw,34px) 12px}
+.mapnode b{color:#f0cb85}
+.arrow{color:#ed9bb2;text-shadow:0 0 18px #ed9bb277}
+.btn{border-color:#d7b477;color:#fff2df;padding:14px 21px}
+.btn.primary{background:linear-gradient(120deg,#e8c47d,#c99462);border-color:#e8c47d;color:#17131c;font-weight:700}
+.control{width:50px;height:50px;border-color:#b9966180;background:#111a2aee;backdrop-filter:blur(10px);border-radius:50%;font-size:17px}
+.control:hover{background:#e8c47d;color:#15131b}
+.controls{gap:10px;right:clamp(26px,4vw,64px);bottom:clamp(42px,4.5vw,68px)}
+.progress{height:4px;background:#3c3042}
+.progress span{background:linear-gradient(90deg,#ed9bb2,#e8c47d);box-shadow:0 0 14px #e8c47d80}
+.counter{top:clamp(26px,4vw,60px);font-variant-numeric:tabular-nums;color:#e9d8bd}
+.footerline{color:#b6a8a8;letter-spacing:.14em}
+.modal{backdrop-filter:blur(16px);background:#080b14eF}
+.modalcard{background:linear-gradient(145deg,#22283a,#171827);box-shadow:0 28px 90px #000b;border-radius:4px}
+.challengegrid .panel h3{color:#f0a8bb}
+.answer{border-radius:3px;padding:20px}
+.answer.selected{border-color:#e8c47d;background:#493247}
+.sound-toggle{min-width:50px;position:relative}
+.sound-toggle[aria-pressed="true"]{border-color:#ed9bb2;color:#f6c5d1;box-shadow:0 0 24px #ed9bb233}
+.sound-toggle[aria-pressed="true"]:after{content:"";position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#ed9bb2;box-shadow:0 0 9px #ed9bb2}
+.intro-cta{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.intro-cta .hint{font-size:11px;letter-spacing:.14em;color:#c9b8b5;text-transform:uppercase}
+.slide[data-title="The Living Legacy"] .slidebody{position:relative}
+.slide[data-title="The Living Legacy"] .heroart{animation:floatArt 9s ease-in-out infinite}
+@keyframes floatArt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.slide[data-title="What is a GI?"] .stat,.slide[data-title="Challenges and the future"] .panel{transition:transform .35s,border-color .35s}
+.slide[data-title="What is a GI?"] .stat:hover,.slide[data-title="Challenges and the future"] .panel:hover{transform:translateY(-5px)}
+@media(max-width:1100px){.craftgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.craftgrid{grid-template-columns:repeat(2,1fr)}.heroart{display:block;height:34vh;min-height:220px}.hero{grid-template-columns:1fr .8fr}.slide{padding:22px 24px 80px}}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.heroart{display:none}.slide:before{inset:4px}.craftgrid{grid-template-columns:1fr 1fr}.controls{bottom:12px}.control{width:42px;height:42px}}
+
 </style>
 </head>
 <body>
@@ -93,8 +164,8 @@ body.notes-mode .notesview{display:block}
 <section class="slide active" data-title="The Living Legacy">
  <div class="topline"><div class="brand"><span class="seal">काशी</span><span>GI Heritage of Varanasi</span></div><span>An exhibition of place, people & craft</span></div>
  <div class="slidebody hero">
-  <div><div class="kicker">Kashi · Banaras · Varanasi</div><h1>The Living <em>Legacy</em> of Banaras</h1><p class="lead">Where geography becomes heritage.</p><p class="bodycopy">A journey through the crafts, people and traditions that give Varanasi its distinctive identity.</p><span class="pill">Projector edition · 16:9</span></div>
-  <figure class="heroart"><img data-art="meenakari" alt="Gulabi Meenakari craft"><figcaption>A city. A craft. A legacy.</figcaption></figure>
+  <div><div class="kicker">Kashi · Banaras · Varanasi</div><h1>The Living <em>Legacy</em> of Banaras</h1><p class="lead">Where geography becomes heritage.</p><p class="bodycopy">A journey through the crafts, people and traditions that give Varanasi its distinctive identity.</p><span class="pill">Projector edition · 16:9</span><div class="intro-cta"><button class="btn primary" id="beginJourney">Enter the exhibition →</button><span class="hint">A 5-minute journey through Banaras</span></div></div>
+  <figure class="heroart"><svg class="artwork" viewBox="0 0 800 900" role="img" aria-label="Illustrated Varanasi riverfront at dawn"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#342b4c"/><stop offset=".55" stop-color="#9c5d70"/><stop offset="1" stop-color="#e6ae84"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#b47b75"/><stop offset="1" stop-color="#172e43"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff1c4"/><stop offset="1" stop-color="#e7a66e"/></radialGradient></defs><rect width="800" height="900" fill="url(#sky)"/><circle cx="530" cy="230" r="108" fill="url(#sun)" opacity=".92"/><path d="M0 450 Q160 420 310 455 T800 430 V900 H0Z" fill="url(#river)"/><path d="M0 530 L0 430 95 430 95 365 145 365 145 300 220 300 220 355 270 355 270 275 330 275 330 345 400 345 400 390 490 390 490 440 580 440 580 480Z" fill="#3b2a3d" stroke="#e8c47d" stroke-width="3"/><path d="M0 480 L90 480 90 520 180 520 180 560 280 560 280 595 410 595 410 630 560 630 560 670 800 670" fill="none" stroke="#e8c47d" stroke-width="8" opacity=".8"/><g fill="#1c2335" stroke="#e8c47d" stroke-width="3"><path d="M75 300 Q90 230 120 300Z"/><path d="M260 270 Q295 170 330 270Z"/><path d="M455 390 Q480 300 515 390Z"/><path d="M590 425 Q620 325 655 425Z"/></g><g fill="#e8c47d"><circle cx="118" cy="350" r="6"/><circle cx="290" cy="335" r="6"/><circle cx="488" cy="420" r="6"/><circle cx="625" cy="460" r="6"/></g><path d="M0 715 Q120 690 250 720 T500 715 T800 720" fill="none" stroke="#edb2a6" stroke-width="4" opacity=".6"/><g stroke="#e8c47d" stroke-width="3" fill="none" opacity=".7"><path d="M60 770 Q150 745 240 770"/><path d="M350 810 Q470 780 590 810"/><path d="M560 755 Q650 735 745 755"/></g><path d="M320 690 Q410 650 500 690 Q420 740 320 690Z" fill="#171c2b" stroke="#e8c47d" stroke-width="4"/><path d="M410 660 L410 590 L450 680" fill="#ed9bb2" stroke="#e8c47d" stroke-width="3"/><path d="M0 0H800V900H0Z" fill="none" stroke="#e8c47d" stroke-opacity=".45" stroke-width="3"/></svg><figcaption>A city. A craft. A legacy.</figcaption></figure>
  </div>
  <div class="footerline"><span>GI Tags of Varanasi</span><span>Press → to begin</span></div>
 </section>
@@ -137,7 +208,7 @@ body.notes-mode .notesview{display:block}
  <div class="topline"><span>04 / The featured craft</span><span>Application 397</span></div>
  <div class="slidebody grid2">
   <div><div class="kicker">Banaras Gulabi Meenakari Craft</div><h2>Colour made permanent.</h2><p class="lead">A delicate art of decorating metal with enamel, patience and precision.</p><p class="bodycopy">“Gulabi” means pink. The rose-pink enamel is a signature visual feature of this Banaras craft, often combined with fine outlines, floral details and contrasting colours.</p><div class="stat"><strong>23 MAR 2015</strong><span>Certificate date recorded by the GI Registry for application 397.</span></div><a class="pill" href="https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397" target="_blank" rel="noopener">Open official registry ↗</a></div>
-  <figure class="photo"><img data-art="gulabi" alt="Pink enamel Meenakari detail"></figure>
+  <figure class="photo"><svg class="artwork" viewBox="0 0 800 900" role="img" aria-label="Decorative pink enamel pendant illustration"><defs><radialGradient id="enamel"><stop stop-color="#f6c5ce"/><stop offset=".48" stop-color="#c95c7c"/><stop offset="1" stop-color="#672d4b"/></radialGradient><linearGradient id="metal"><stop stop-color="#7c5437"/><stop offset=".45" stop-color="#f1d18b"/><stop offset="1" stop-color="#9a7042"/></linearGradient></defs><rect width="800" height="900" fill="#182237"/><g opacity=".24" stroke="#e8c47d" fill="none"><circle cx="400" cy="450" r="330"/><circle cx="400" cy="450" r="285"/><circle cx="400" cy="450" r="240"/><path d="M400 85V815M35 450H765M140 190L660 710M660 190L140 710"/></g><path d="M400 100 C520 210 650 300 650 450 C650 610 530 730 400 800 C270 730 150 610 150 450 C150 300 280 210 400 100Z" fill="url(#metal)" stroke="#ffe6a6" stroke-width="12"/><path d="M400 145 C505 245 600 330 600 450 C600 580 500 680 400 745 C300 680 200 580 200 450 C200 330 295 245 400 145Z" fill="#26233b" stroke="#76513b" stroke-width="9"/><path d="M400 220 C455 300 535 350 535 450 C535 545 465 625 400 675 C335 625 265 545 265 450 C265 350 345 300 400 220Z" fill="url(#enamel)" stroke="#e8c47d" stroke-width="9"/><g fill="none" stroke="#f7d99b" stroke-width="7"><path d="M400 250 Q470 350 400 450 Q330 350 400 250Z"/><path d="M400 450 Q500 390 520 480 Q460 570 400 450Z"/><path d="M400 450 Q300 390 280 480 Q340 570 400 450Z"/><path d="M400 450 Q470 530 400 650 Q330 530 400 450Z"/></g><g fill="#f5d99b"><circle cx="400" cy="450" r="26"/><circle cx="400" cy="180" r="10"/><circle cx="400" cy="720" r="10"/><circle cx="180" cy="450" r="10"/><circle cx="620" cy="450" r="10"/></g><g fill="#ed9bb2"><circle cx="400" cy="330" r="14"/><circle cx="505" cy="450" r="14"/><circle cx="400" cy="570" r="14"/><circle cx="295" cy="450" r="14"/></g><path d="M400 100V35M370 45Q400 5 430 45" fill="none" stroke="#e8c47d" stroke-width="12"/></svg></figure>
  </div>
  <div class="footerline"><span>Banaras Gulabi Meenakari Craft · Registered handicraft GI</span><span>05 / 10</span></div>
 </section>
@@ -145,14 +216,14 @@ body.notes-mode .notesview{display:block}
  <div class="topline"><span>05 / The making</span><span>Explore the six stages</span></div>
  <div class="slidebody processbox">
   <div><div class="kicker">From metal to Meena</div><div class="stepnum" id="stepNum">01</div><h2 id="stepTitle">Prepare the base</h2><p class="lead" id="stepDesc">A suitable metal base is selected, shaped and cleaned so it can receive the design and enamel.</p><div class="steptrack" id="stepTrack"></div><div class="stepcontrols"><button class="btn" id="stepPrev">← Previous</button><button class="btn primary" id="stepNext">Next stage →</button></div></div>
-  <div class="photo"><img data-art="process" alt="Meenakari craft process"></div>
+  <div class="photo"><svg class="artwork" viewBox="0 0 900 650" role="img" aria-label="Illustration of enamel craft tools and a glowing kiln"><defs><linearGradient id="kiln" x2="0" y2="1"><stop stop-color="#efb37e"/><stop offset="1" stop-color="#6a3048"/></linearGradient></defs><rect width="900" height="650" fill="#1a2335"/><circle cx="670" cy="300" r="205" fill="#e8c47d" opacity=".08"/><path d="M90 470H810" stroke="#e8c47d" stroke-width="7"/><path d="M150 450V260Q150 130 280 130H500Q630 130 630 260V450Z" fill="#493144" stroke="#e8c47d" stroke-width="8"/><path d="M205 450V280Q205 190 300 190H480Q575 190 575 280V450Z" fill="#1b1d2c" stroke="#d7a17c" stroke-width="5"/><path d="M260 450Q390 350 520 450Z" fill="url(#kiln)"/><path d="M310 430Q390 330 470 430" fill="none" stroke="#f7c68e" stroke-width="12"/><path d="M390 410V260" stroke="#e8c47d" stroke-width="8"/><path d="M360 275L390 220 420 275" fill="none" stroke="#ed9bb2" stroke-width="8"/><g stroke="#e8c47d" stroke-width="10" stroke-linecap="round"><path d="M690 120L790 225"/><path d="M725 95L825 195"/><path d="M690 120L650 160"/><path d="M790 225L750 265"/></g><path d="M95 520Q260 480 430 520T805 520" fill="none" stroke="#ed9bb2" stroke-width="5" opacity=".8"/><g fill="#ed9bb2"><circle cx="250" cy="100" r="7"/><circle cx="700" cy="410" r="7"/><circle cx="770" cy="350" r="5"/></g><g fill="none" stroke="#e8c47d" stroke-width="3" opacity=".6"><circle cx="390" cy="330" r="200"/><circle cx="390" cy="330" r="230"/></g></svg></div>
  </div>
  <div class="footerline"><span>Exact methods can vary by object and workshop</span><span>06 / 10</span></div>
 </section>
 <section class="slide" data-title="The people behind the craft">
  <div class="topline"><span>06 / The makers</span><span>Skill is learned by doing</span></div>
  <div class="slidebody grid2">
-  <figure class="photo"><img data-art="artisans" alt="Artisan hands working on craft"></figure>
+  <figure class="photo"><svg class="artwork" viewBox="0 0 900 650" role="img" aria-label="Illustrated artisan hands shaping an ornamental object"><rect width="900" height="650" fill="#1b2437"/><circle cx="450" cy="320" r="250" fill="#e8c47d" opacity=".06"/><path d="M0 500Q210 430 420 490T900 470V650H0Z" fill="#33253a"/><path d="M170 480Q240 360 340 330L420 290Q470 270 495 315Q510 345 470 370L390 425Q350 465 300 525Z" fill="#c78370" stroke="#e8c47d" stroke-width="7"/><path d="M730 480Q660 360 560 330L480 290Q430 270 405 315Q390 345 430 370L510 425Q550 465 600 525Z" fill="#d79a7c" stroke="#e8c47d" stroke-width="7"/><path d="M350 340Q450 220 550 340L520 470Q450 520 380 470Z" fill="#7b3657" stroke="#e8c47d" stroke-width="8"/><path d="M450 260Q510 315 450 380Q390 315 450 260Z" fill="#ed9bb2" stroke="#f7dca0" stroke-width="6"/><path d="M450 380Q520 430 450 490Q380 430 450 380Z" fill="#d9a1aa" stroke="#f7dca0" stroke-width="6"/><g fill="none" stroke="#f7dca0" stroke-width="5"><path d="M450 275V480M390 375H510"/><circle cx="450" cy="375" r="20"/></g><path d="M180 520Q450 570 720 520" fill="none" stroke="#e8c47d" stroke-width="5"/><g fill="#e8c47d"><circle cx="230" cy="170" r="7"/><circle cx="670" cy="180" r="7"/><circle cx="720" cy="290" r="5"/></g></svg></figure>
   <div><div class="kicker">The human knowledge behind the object</div><h2>Heritage lives in hands.</h2><p class="lead">A craft survives when people can practise it, teach it and earn a dignified living from it.</p><p class="bodycopy">An artisan learns how materials behave, how colours respond to heat, how much pressure a tool needs and when a detail is finished. This knowledge grows through observation, repetition and years of practice.</p><div class="factbox">Protecting a craft means recognising the people who make it possible, not only the objects they produce.</div></div>
  </div>
  <div class="footerline"><span>People · practice · transmission</span><span>07 / 10</span></div>
@@ -182,12 +253,12 @@ body.notes-mode .notesview{display:block}
  <div class="topline"><span>09 / The larger meaning</span><span>Kashi · Banaras · Varanasi</span></div>
  <div class="slidebody hero">
   <div><div class="kicker">Origin · knowledge · community</div><h2>More than a product. A living legacy.</h2><p class="lead">A GI protects a relationship: between a name and a place, a product and its reputation, a tradition and the people who sustain it.</p><p class="bodycopy">The next chapter of Varanasi's heritage depends on valuing the makers as much as the masterpieces.</p><p style="font-size:12px;color:var(--muted);margin-top:18px">Explore the evidence: <a style="color:var(--gold)" href="https://ipindia.gov.in/pages/gi/track/registered-gi-list" target="_blank" rel="noopener">IP India registered GI list</a> · <a style="color:var(--gold)" href="https://varanasi.nic.in/produce/" target="_blank" rel="noopener">Varanasi District produce</a></p><h3 style="color:var(--gold);margin-top:26px">Thank you.</h3></div>
-  <figure class="heroart"><img data-art="treasures" alt="Traditional craft objects"><figcaption>Some traditions are lovingly carried forward.</figcaption></figure>
+  <figure class="heroart"><svg class="artwork" viewBox="0 0 800 900" role="img" aria-label="Illustrated collection of Banaras heritage objects"><defs><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#352740"/><stop offset="1" stop-color="#142a3a"/></linearGradient></defs><rect width="800" height="900" fill="url(#cloth)"/><g fill="none" stroke="#e8c47d" opacity=".45"><path d="M40 80H760V820H40Z" stroke-width="3"/><path d="M65 105H735V795H65Z"/><path d="M90 130H710V770H90Z"/></g><g transform="translate(140 170)"><path d="M100 0Q220 60 300 0V360Q200 430 100 360Z" fill="#9d3e60" stroke="#e8c47d" stroke-width="8"/><path d="M130 45Q200 100 270 45V315Q200 365 130 315Z" fill="none" stroke="#f4d99f" stroke-width="6"/><path d="M200 65L230 170 200 270 170 170Z" fill="#e6b4bf" stroke="#e8c47d" stroke-width="5"/></g><g transform="translate(440 160)"><path d="M80 60Q150 -20 220 60L200 260Q150 330 100 260Z" fill="#bd6680" stroke="#e8c47d" stroke-width="8"/><circle cx="150" cy="160" r="50" fill="#f0c4cc" stroke="#f8dfa5" stroke-width="7"/><path d="M150 110Q200 160 150 210Q100 160 150 110Z" fill="#7b3153"/></g><g transform="translate(115 590)"><path d="M0 0H220L190 120H30Z" fill="#b98458" stroke="#e8c47d" stroke-width="7"/><path d="M45 20L175 20M60 50L160 50M75 80L145 80" stroke="#f7d99b" stroke-width="6"/></g><g transform="translate(430 570)"><path d="M40 0Q160 -30 240 0L210 160Q140 205 70 160Z" fill="#9c4564" stroke="#e8c47d" stroke-width="8"/><path d="M70 50Q140 100 210 50M70 100Q140 150 210 100" fill="none" stroke="#f7d99b" stroke-width="7"/></g></svg><figcaption>Some traditions are lovingly carried forward.</figcaption></figure>
  </div>
  <div class="footerline"><span>The Living Legacy of Banaras</span><span>10 / 10</span></div>
 </section>
 <div class="counter" id="counter">01 / 10</div>
-<div class="controls"><button class="control" id="notesOpen" aria-label="Open presenter notes" title="Presenter notes (N)">N</button><button class="control" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="prev" aria-label="Previous slide" title="Previous (←)">←</button><button class="control" id="next" aria-label="Next slide" title="Next (→)">→</button></div>
+<div class="controls"><button class="control sound-toggle" id="soundToggle" aria-label="Turn ambient sound on" aria-pressed="false" title="Ambient sound: off">♫</button><button class="control" id="notesOpen" aria-label="Open presenter notes" title="Presenter notes (N)">N</button><button class="control" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="prev" aria-label="Previous slide" title="Previous (←)">←</button><button class="control" id="next" aria-label="Next slide" title="Next (→)">→</button></div>
 <div class="progress"><span id="bar"></span></div>
 <div class="modal" id="craftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalcard"><button class="close" id="modalClose" aria-label="Close">×</button><div class="kicker" id="modalKicker">Registered GI</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><p id="modalMeta"></p><a id="modalLink" target="_blank" rel="noopener">Open official registry record ↗</a></div></div>
 </div>
@@ -196,7 +267,7 @@ body.notes-mode .notesview{display:block}
  <div class="notice">Private notes view. For genuinely private notes, use an extended desktop: keep this window on the laptop and the presentation window on the projector. Mirroring the laptop screen will show these notes to the audience.</div>
  <div id="notesList"></div>
 </div>
-<iframe id="assetFrame" title="Image asset library" src="index.html" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-20px;top:-20px;opacity:0;pointer-events:none;border:0"></iframe>
+
 <script>
 const crafts=[
  {name:"Banaras Brocades and Sarees",id:"99",category:"Crafts",desc:"A celebrated handwoven textile tradition associated with silk, brocade structures and richly worked patterns.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99"},
@@ -218,7 +289,7 @@ const crafts=[
  {name:"Banaras Thandai",id:"1000",category:"Food & agriculture",desc:"Banaras Thandai, registered as a beverage GI associated with Varanasi.",url:"https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1000"}
 ];
 const notes=[
-["01 · Opening","Welcome everyone. Today we are exploring how the identity of Varanasi is carried through its crafts. A GI tag is one way of recognising the connection between a product, its place and the people who make it."],
+["01 · Opening","Welcome everyone. Today we are exploring how the identity of Varanasi is carried through its crafts. A GI tag is one way of recognising the connection between a product, its place and the people who make it. The visuals are original interpretive illustrations, not documentary photographs. Ambient sound is optional and can be switched on using the music button."],
 ["02 · What is a GI?","Explain the link between a product's quality, reputation or other characteristic and its geographical origin. In India, GI registration is governed by the 1999 Act. A GI is a collective right, not an individual brand."],
 ["03 · Registered GI collection","Introduce the 17 registered Varanasi-associated entries across crafts, food and agriculture, and musical instruments. Each card opens its official IP India record. Applications still under examination are kept separate from registered products."],
 ["04 · Geography","Explain that the cited GI registry records identify Uttar Pradesh as the geographical area. Varanasi is the craft identity highlighted in this exhibition. The graphic is schematic, not a legal boundary map or artisan-cluster map."],
@@ -245,7 +316,7 @@ const questions=[
 let index=0,stepIndex=0,quizIndex=0,score=0,quizAnswered=false,channel=null;
 const slides=[...document.querySelectorAll(".slide")];
 function showSlide(i){index=Math.max(0,Math.min(slides.length-1,i));try{localStorage.setItem("varanasiSlideIndex",String(index))}catch(e){}slides.forEach((s,n)=>s.classList.toggle("active",n===index));document.getElementById("counter").textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");document.getElementById("bar").style.width=((index+1)/slides.length*100)+"%";if(channel)channel.postMessage({type:"slide",index});renderNotes();document.title=slides[index].dataset.title+" | The Living Legacy of Banaras"}
-function next(){showSlide(index+1)}function prev(){showSlide(index-1)}
+function next(){showSlide(index+1);bell()}function prev(){showSlide(index-1);bell()}
 document.getElementById("next").onclick=next;document.getElementById("prev").onclick=prev;
 let craftCategory="Crafts";
 function renderCrafts(){
@@ -268,12 +339,35 @@ function renderNotes(){const list=document.getElementById("notesList");list.inne
 function openNotes(){const url=location.pathname+"?notes=1";const win=window.open(url,"varanasi-presenter-notes","width=460,height=800");if(!win)alert("Your browser blocked the notes window. Allow pop-ups for this site, then try again.")}\ndocument.getElementById("notesOpen").onclick=openNotes;\nasync function toggleFullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){alert("Fullscreen is not available in this browser window.")}}\ndocument.getElementById("fullscreen").onclick=toggleFullscreen;
 if(location.search.includes("notes=1")){document.body.classList.add("notes-mode");try{index=Number(localStorage.getItem("varanasiSlideIndex"))||0}catch(e){}document.getElementById("notesClose").onclick=()=>window.close();renderNotes();channel=("BroadcastChannel" in window)?new BroadcastChannel("varanasi-exhibition"):null;if(channel)channel.onmessage=e=>{if(e.data&&e.data.type==="slide"){index=e.data.index;renderNotes()}}}
 else{renderCrafts();renderStep();renderQuiz();channel=("BroadcastChannel" in window)?new BroadcastChannel("varanasi-exhibition"):null;}
+
+/* Original synthesised ambient soundscape. It starts only after an explicit click. */
+let soundOn=false,audioCtx=null,masterGain=null,ambienceNodes=[];
+function startAmbience(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
+ audioCtx=audioCtx||new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();
+ masterGain=audioCtx.createGain();masterGain.gain.value=.0001;masterGain.connect(audioCtx.destination);
+ masterGain.gain.setTargetAtTime(.055,audioCtx.currentTime,2.4);
+ const filter=audioCtx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=420;filter.Q.value=.5;filter.connect(masterGain);
+ [55,82.41,110].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.value=[.22,.10,.035][i];o.connect(g);g.connect(filter);o.start();ambienceNodes.push(o,g)});
+ const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.35;
+ const noise=audioCtx.createBufferSource(),ng=audioCtx.createGain(),nf=audioCtx.createBiquadFilter();noise.buffer=buffer;noise.loop=true;nf.type="lowpass";nf.frequency.value=260;ng.gain.value=.025;noise.connect(nf);nf.connect(ng);ng.connect(masterGain);noise.start();ambienceNodes.push(noise,ng,nf);
+ return true;
+}
+function stopAmbience(){if(masterGain&&audioCtx){masterGain.gain.setTargetAtTime(.0001,audioCtx.currentTime,.8);setTimeout(()=>{ambienceNodes.forEach(n=>{try{if(n.stop)n.stop()}catch(e){}});ambienceNodes=[]},3500)}}
+function bell(){
+ if(!soundOn||!audioCtx||!masterGain)return;
+ const now=audioCtx.currentTime;
+ [659.25,783.99,987.77].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq*(i===0?1:1.001);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.10/(i+1),now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+2.4+i*.3);o.connect(g);g.connect(masterGain);o.start(now);o.stop(now+2.8+i*.3)});
+}
+document.getElementById("soundToggle").onclick=()=>{
+ const button=document.getElementById("soundToggle");
+ if(!soundOn){if(!startAmbience()){button.title="Audio is not supported in this browser";return}soundOn=true;button.setAttribute("aria-pressed","true");button.setAttribute("aria-label","Turn ambient sound off");button.title="Ambient sound: on";button.textContent="♫"}
+ else{soundOn=false;stopAmbience();button.setAttribute("aria-pressed","false");button.setAttribute("aria-label","Turn ambient sound on");button.title="Ambient sound: off"}
+};
+document.getElementById("beginJourney").onclick=()=>{showSlide(1);bell()};
+
 document.addEventListener("keydown",e=>{if(document.body.classList.contains("notes-mode"))return;if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();next()}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();prev()}else if(e.key==="Home"){e.preventDefault();showSlide(0)}else if(e.key==="End"){e.preventDefault();showSlide(slides.length-1)}else if(e.key.toLowerCase()==="f"){e.preventDefault();toggleFullscreen()}else if(e.key==="Escape"){document.getElementById("craftModal").classList.remove("open")}else if(e.key.toLowerCase()==="n"){openNotes()}});
-document.querySelectorAll("[data-art]").forEach(img=>img.addEventListener("error",()=>{img.style.display="none"}));
-const frame=document.getElementById("assetFrame");
-frame.addEventListener("load",()=>{try{const doc=frame.contentDocument;const ids={meenakari:"img-meenakari",gulabi:"img-gulabi",process:"img-process",artisans:"img-artisans",treasures:"img-treasures"};Object.entries(ids).forEach(([key,id])=>{const source=doc.getElementById(id);const target=document.querySelector('[data-art="'+key+'"]');if(source&&target&&source.src)target.src=source.src})}catch(e){console.warn("Local image library unavailable",e)}});
-if(location.search.includes("notes=1"))document.getElementById("assetFrame").remove();
-else document.getElementById("assetFrame").style.display="none";
+
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("Offline cache unavailable",err));
 </script>
 </body>
