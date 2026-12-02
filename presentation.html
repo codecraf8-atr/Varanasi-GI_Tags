@@ -257,6 +257,7 @@ const frame=document.getElementById("assetFrame");
 frame.addEventListener("load",()=>{try{const doc=frame.contentDocument;const ids={meenakari:"img-meenakari",gulabi:"img-gulabi",process:"img-process",artisans:"img-artisans",treasures:"img-treasures"};Object.entries(ids).forEach(([key,id])=>{const source=doc.getElementById(id);const target=document.querySelector('[data-art="'+key+'"]');if(source&&target&&source.src)target.src=source.src})}catch(e){console.warn("Local image library unavailable",e)}});
 if(location.search.includes("notes=1"))document.getElementById("assetFrame").remove();
 else document.getElementById("assetFrame").style.display="none";
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("Offline cache unavailable",err));
 </script>
 </body>
 </html>
