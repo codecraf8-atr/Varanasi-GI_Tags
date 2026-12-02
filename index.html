@@ -31,6 +31,7 @@ a{color:inherit}button{font:inherit}
 .actions{display:flex;gap:8px}
 .toolbtn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 12px;border-radius:30px;font-size:11px;cursor:pointer;transition:.2s}
 .toolbtn:hover,.toolbtn.active{background:var(--wine);color:white;border-color:var(--wine)}
+.toolbtn.music-toggle[aria-pressed="true"]{background:var(--wine);color:white;border-color:var(--wine)}.toolbtn.music-toggle{min-width:42px}
 .progress{height:2px;background:transparent}.progress span{display:block;height:100%;width:0;background:var(--rose);transition:width .1s}
 .hero{min-height:calc(100vh - 64px);display:grid;place-items:center;position:relative;overflow:hidden;padding:70px 24px 80px}
 .hero:before,.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(173,135,80,.23);border-radius:50%;pointer-events:none}
@@ -136,7 +137,7 @@ body.present .section{padding-top:55px;padding-bottom:55px}
  <div class="nav">
   <a class="brand" href="#top"><span class="brand-mark">काशी</span><span><strong>The Living Legacy</strong><small>GI Heritage of Varanasi</small></span></a>
   <div class="navlinks"><a href="#gi">GI Tags</a><a href="#meenakari">Meenakari</a><a href="#process">The Process</a><a href="#artisans">Artisans</a><a href="#future">The Future</a><a href="/sources.html">Sources & acknowledgements</a></div>
-  <div class="actions"><button class="toolbtn" id="notesBtn">Speaker notes</button><a class="toolbtn" id="presentBtn" href="/presentation.html">Present ↗</a></div>
+  <div class="actions"><button class="toolbtn" id="notesBtn">Speaker notes</button><button class="toolbtn music-toggle" id="musicToggle" type="button" aria-label="Turn soundtrack on" aria-pressed="false" title="Soundtrack: off">♫ Music</button><a class="toolbtn" id="presentBtn" href="/presentation.html">Present ↗</a></div>
  </div>
  <div class="progress"><span id="progressBar"></span></div>
 </div>
@@ -347,6 +348,32 @@ document.getElementById("notesBtn").onclick=()=>document.getElementById("speaker
 let presenting=false;
 function togglePresent(){presenting=!presenting;document.body.classList.toggle("present",presenting);document.getElementById("presentBtn").classList.toggle("active",presenting);document.getElementById("presentBtn").textContent=presenting?"Exit presentation":"Present ↗";if(presenting){document.getElementById("speaker").classList.add("open");document.getElementById("speaker").style.top="20px"}else{document.getElementById("speaker").style.top="88px"}}
 document.getElementById("presentBtn").onclick=togglePresent;
+
+/* Official Ethereal Earth Music stream. No visible player; starts only on click. */
+const OFFICIAL_TRACK_URL="https://www.youtube-nocookie.com/embed/6LQ-a-KAsC8?autoplay=1&loop=1&playlist=6LQ-a-KAsC8&controls=0&modestbranding=1&rel=0";
+let soundtrackFrame=null,soundtrackOn=false;
+function setSoundtrack(on){
+ const button=document.getElementById("musicToggle");
+ if(on){
+  if(!soundtrackFrame){
+   soundtrackFrame=document.createElement("iframe");
+   soundtrackFrame.title="Ethereal Earth Music soundtrack";
+   soundtrackFrame.allow="autoplay; encrypted-media";
+   soundtrackFrame.referrerPolicy="strict-origin-when-cross-origin";
+   Object.assign(soundtrackFrame.style,{position:"fixed",width:"1px",height:"1px",left:"-10px",top:"-10px",opacity:"0",pointerEvents:"none",border:"0"});
+   soundtrackFrame.setAttribute("aria-hidden","true");
+   soundtrackFrame.tabIndex=-1;
+   document.body.appendChild(soundtrackFrame);
+  }
+  soundtrackFrame.src=OFFICIAL_TRACK_URL;
+ }else if(soundtrackFrame){
+  soundtrackFrame.src="about:blank";
+ }
+ soundtrackOn=on;
+ if(button){button.setAttribute("aria-pressed",String(on));button.setAttribute("aria-label",on?"Turn soundtrack off":"Turn soundtrack on");button.title="Soundtrack: "+(on?"on":"off");button.textContent=on?"♫ Music on":"♫ Music";}
+}
+document.getElementById("musicToggle").onclick=()=>setSoundtrack(!soundtrackOn);
+
 const slideEls=[...document.querySelectorAll("header.hero, section[id], footer")];
 function goSlide(dir){let idx=slideEls.findIndex(el=>{const r=el.getBoundingClientRect();return r.top<=innerHeight*.45&&r.bottom>innerHeight*.45});idx=Math.max(0,Math.min(slideEls.length-1,idx+dir));slideEls[idx].scrollIntoView({behavior:"smooth",block:"start"})}
 addEventListener("keydown",e=>{if(!presenting)return;if(e.key==="Escape"){togglePresent();return}if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();goSlide(1)}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();goSlide(-1)}});
