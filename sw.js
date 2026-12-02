@@ -1,5 +1,5 @@
-const CACHE_NAME = "varanasi-gi-exhibition-v2";
-const CORE_ASSETS = ["/", "/presentation.html", "/index.html"];
+const CACHE_NAME = "varanasi-gi-exhibition-v3";
+const CORE_ASSETS = ["/", "/presentation.html"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
 });
