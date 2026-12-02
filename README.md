@@ -1,6 +1,6 @@
 # The Living Legacy of Banaras
 
-A projector-first exhibition experience about the Geographical Indication heritage of Varanasi.
+An immersive, projector-first illustrated exhibition about the Geographical Indication heritage of Varanasi, with an original optional ambient soundscape.
 
 ## Launch
 
@@ -17,8 +17,10 @@ The root URL opens the presentation deck. Vercel deploys updates automatically f
 3. Use a current version of Chrome, Edge or Firefox.
 4. Open the production URL and press **F** or use the fullscreen control.
 5. Use an extended desktop (not mirrored display) if presenter notes should remain private.
-6. Press **N** to open the separate presenter-notes window. Keep that window on the laptop display and the slide deck on the projector.
-7. Load the presentation once while online. The service worker caches the presentation and the embedded-image source page for subsequent offline use.
+6. Use the **♫** control to switch on the optional ambient soundscape. Audio starts only after a click, as browsers block autoplay.
+7. Keep the room volume low enough for the presenter to be heard.
+8. Press **N** to open the separate presenter-notes window. Keep that window on the laptop display and the slide deck on the projector.
+9. Load the presentation once while online. The service worker caches the presentation shell and legacy image library for subsequent offline use.
 
 > If the laptop display is mirrored to the projector, the notes window will also be visible to the audience. Use extended display mode for private notes.
 
@@ -36,7 +38,11 @@ The root URL opens the presentation deck. Vercel deploys updates automatically f
 
 ## Included
 
-- 10-screen, 16:9 presentation deck
+- 10-screen, 16:9 cinematic presentation deck
+- Original inline SVG illustrations: Varanasi riverfront, Gulabi Meenakari ornament, enamel process, artisan hands and craft collection
+- Layered indigo, rose and antique-gold visual identity with animated transitions
+- Optional synthesised ambient soundscape with a soft drone, filtered river-like texture and bell accents; starts only on user interaction
+- Sound toggle with accessible on/off state
 - Large projector-friendly type and high-contrast dark palette
 - Keyboard navigation, slide counter and progress bar
 - Separate presenter-notes window synchronised with the current slide
@@ -101,4 +107,4 @@ Applications under examination are not described as registered GIs. These includ
 
 ## Image handling
 
-The presentation reuses the embedded exhibition images from `index.html` through a same-origin hidden frame. This avoids duplicating the large embedded image payload in the presentation file. Keep `index.html` in the project when updating the deck.
+The current presentation uses original inline SVG illustrations rather than documentary photographs. They are interpretive visuals and should not be mistaken for photographs of specific artisans, workshops or registered products. The legacy `index.html` is retained in the repository as a source/reference page, but the current presentation no longer depends on it for its main artwork.
