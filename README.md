@@ -74,7 +74,7 @@ The deck includes 17 registered entries associated with Varanasi, grouped into t
 - Banaras Tirangi Barfi — application 941
 - Banaras Thandai — application 1000
 
-Applications under examination are not described as registered GIs. These include Banaras Varakh (1160), Banaras Zari (1161) and Banaras Clay Craft (1218) in the registry records checked for this version.
+Applications under examination are not described as registered GIs. These include Banaras Varakh (1160), Banaras Zari (1161) and Banaras Clay Craft (1218) in the registry records checked for this version. A separate registry caveat is Chiraigaon Karonda of Varanasi (application 833): the record is marked registered but currently displays Arunachal Pradesh as its geographical area, so it is flagged rather than counted in the 17 entries above pending clarification.
 
 ## Primary sources
 
@@ -92,6 +92,7 @@ Applications under examination are not described as registered GIs. These includ
 - [Application 730 · Banaras Pan](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/730)
 - [Application 822 · Banaras Tabla](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/822)
 - [Application 823 · Banaras Lal Bharwamirch](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/823)
+- [Application 833 · Chiraigaon Karonda of Varanasi (registry geography caveat)](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/833)
 - [Application 859 · Banaras Lal Peda](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/859)
 - [Application 923 · Banaras Metal Casting Craft](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/923)
 - [Application 924 · Banaras Shehnai](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/924)
