@@ -147,6 +147,7 @@ h2{font-size:clamp(42px,5.5vw,84px);text-shadow:0 8px 34px #0006}
 .sound-toggle{min-width:50px;position:relative}
 .sound-toggle[aria-pressed="true"]{border-color:#ed9bb2;color:#f6c5d1;box-shadow:0 0 24px #ed9bb233}
 .sound-toggle[aria-pressed="true"]:after{content:"";position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#ed9bb2;box-shadow:0 0 9px #ed9bb2}
+.music-player{position:fixed;left:20px;bottom:18px;z-index:18;width:220px;aspect-ratio:16/9;border:1px solid #d7b47788;background:#090d18;box-shadow:0 12px 36px #0009;border-radius:4px;overflow:hidden}.music-player iframe{width:100%;height:100%;border:0;display:block}@media(max-width:650px){.music-player{left:10px;bottom:10px;width:150px}}
 .intro-cta{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
 .intro-cta .hint{font-size:11px;letter-spacing:.14em;color:#c9b8b5;text-transform:uppercase}
 .slide[data-title="The Living Legacy"] .slidebody{position:relative}
@@ -260,6 +261,7 @@ h2{font-size:clamp(42px,5.5vw,84px);text-shadow:0 8px 34px #0006}
 </section>
 <div class="counter" id="counter">01 / 10</div>
 <a href="/sources.html" target="_blank" rel="noopener" aria-label="Sources and acknowledgements" title="Sources & acknowledgements" style="position:fixed;left:24px;bottom:28px;z-index:20;color:#e8c47d;font:11px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #e8c47d88;padding:7px 0">Sources & acknowledgements ↗</a>
+<div class="music-player" id="musicPlayer" hidden aria-label="Ethereal Earth Music official soundtrack"><iframe id="musicFrame" title="Winds of Varanasi by Ethereal Earth Music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="controls"><button class="control sound-toggle" id="soundToggle" aria-label="Turn ambient sound on" aria-pressed="false" title="Ambient sound: off">♫</button><button class="control" id="notesOpen" aria-label="Open presenter notes" title="Presenter notes (N)">N</button><button class="control" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="prev" aria-label="Previous slide" title="Previous (←)">←</button><button class="control" id="next" aria-label="Next slide" title="Next (→)">→</button></div>
 <div class="progress"><span id="bar"></span></div>
 <div class="modal" id="craftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalcard"><button class="close" id="modalClose" aria-label="Close">×</button><div class="kicker" id="modalKicker">Registered GI</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><p id="modalMeta"></p><a id="modalLink" target="_blank" rel="noopener">Open official registry record ↗</a></div></div>
@@ -345,29 +347,28 @@ document.getElementById("fullscreen").onclick=toggleFullscreen;
 if(location.search.includes("notes=1")){document.body.classList.add("notes-mode");try{index=Number(localStorage.getItem("varanasiSlideIndex"))||0}catch(e){}document.getElementById("notesClose").onclick=()=>window.close();renderNotes();channel=("BroadcastChannel" in window)?new BroadcastChannel("varanasi-exhibition"):null;if(channel)channel.onmessage=e=>{if(e.data&&e.data.type==="slide"){index=e.data.index;renderNotes()}}}
 else{renderCrafts();renderStep();renderQuiz();channel=("BroadcastChannel" in window)?new BroadcastChannel("varanasi-exhibition"):null;}
 
-/* Original synthesised ambient soundscape. It starts only after an explicit click. */
-let soundOn=false,audioCtx=null,masterGain=null,ambienceNodes=[];
+/* Official Ethereal Earth Music stream. Playback begins only after a visitor clicks. */
+const OFFICIAL_TRACK_URL="https://www.youtube-nocookie.com/embed/6LQ-a-KAsC8?autoplay=1&loop=1&playlist=6LQ-a-KAsC8&controls=1&modestbranding=1&rel=0";
+let soundOn=false;
 function startAmbience(){
- const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
- audioCtx=audioCtx||new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();
- masterGain=audioCtx.createGain();masterGain.gain.value=.0001;masterGain.connect(audioCtx.destination);
- masterGain.gain.setTargetAtTime(.055,audioCtx.currentTime,2.4);
- const filter=audioCtx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=420;filter.Q.value=.5;filter.connect(masterGain);
- [55,82.41,110].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.value=[.22,.10,.035][i];o.connect(g);g.connect(filter);o.start();ambienceNodes.push(o,g)});
- const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.35;
- const noise=audioCtx.createBufferSource(),ng=audioCtx.createGain(),nf=audioCtx.createBiquadFilter();noise.buffer=buffer;noise.loop=true;nf.type="lowpass";nf.frequency.value=260;ng.gain.value=.025;noise.connect(nf);nf.connect(ng);ng.connect(masterGain);noise.start();ambienceNodes.push(noise,ng,nf);
+ const frame=document.getElementById("musicFrame");
+ const player=document.getElementById("musicPlayer");
+ if(!frame||!player)return false;
+ player.hidden=false;
+ frame.src=OFFICIAL_TRACK_URL;
  return true;
 }
-function stopAmbience(){if(masterGain&&audioCtx){masterGain.gain.setTargetAtTime(.0001,audioCtx.currentTime,.8);setTimeout(()=>{ambienceNodes.forEach(n=>{try{if(n.stop)n.stop()}catch(e){}});ambienceNodes=[]},3500)}}
-function bell(){
- if(!soundOn||!audioCtx||!masterGain)return;
- const now=audioCtx.currentTime;
- [659.25,783.99,987.77].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq*(i===0?1:1.001);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.10/(i+1),now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+2.4+i*.3);o.connect(g);g.connect(masterGain);o.start(now);o.stop(now+2.8+i*.3)});
+function stopAmbience(){
+ const frame=document.getElementById("musicFrame");
+ const player=document.getElementById("musicPlayer");
+ if(frame)frame.src="about:blank";
+ if(player)player.hidden=true;
 }
+function bell(){/* The official soundtrack continues uninterrupted between slides. */}
 document.getElementById("soundToggle").onclick=()=>{
  const button=document.getElementById("soundToggle");
- if(!soundOn){if(!startAmbience()){button.title="Audio is not supported in this browser";return}soundOn=true;button.setAttribute("aria-pressed","true");button.setAttribute("aria-label","Turn ambient sound off");button.title="Ambient sound: on";button.textContent="♫"}
- else{soundOn=false;stopAmbience();button.setAttribute("aria-pressed","false");button.setAttribute("aria-label","Turn ambient sound on");button.title="Ambient sound: off"}
+ if(!soundOn){if(!startAmbience()){button.title="Audio is not supported in this browser";return}soundOn=true;button.setAttribute("aria-pressed","true");button.setAttribute("aria-label","Turn ambient sound off");button.title="Official soundtrack: on";button.textContent="♫"}
+ else{soundOn=false;stopAmbience();button.setAttribute("aria-pressed","false");button.setAttribute("aria-label","Turn ambient sound on");button.title="Official soundtrack: off"}
 };
 let autoAdvanceTimer=null;
 const AUTO_ADVANCE_MS=30000;
