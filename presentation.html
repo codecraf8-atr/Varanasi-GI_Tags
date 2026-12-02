@@ -147,7 +147,7 @@ h2{font-size:clamp(42px,5.5vw,84px);text-shadow:0 8px 34px #0006}
 .sound-toggle{min-width:50px;position:relative}
 .sound-toggle[aria-pressed="true"]{border-color:#ed9bb2;color:#f6c5d1;box-shadow:0 0 24px #ed9bb233}
 .sound-toggle[aria-pressed="true"]:after{content:"";position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#ed9bb2;box-shadow:0 0 9px #ed9bb2}
-.music-player{position:fixed;left:20px;bottom:18px;z-index:18;width:220px;aspect-ratio:16/9;border:1px solid #d7b47788;background:#090d18;box-shadow:0 12px 36px #0009;border-radius:4px;overflow:hidden}.music-player iframe{width:100%;height:100%;border:0;display:block}@media(max-width:650px){.music-player{left:10px;bottom:10px;width:150px}}
+/* Soundtrack streams without an on-screen player. */
 .intro-cta{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
 .intro-cta .hint{font-size:11px;letter-spacing:.14em;color:#c9b8b5;text-transform:uppercase}
 .slide[data-title="The Living Legacy"] .slidebody{position:relative}
@@ -261,7 +261,7 @@ h2{font-size:clamp(42px,5.5vw,84px);text-shadow:0 8px 34px #0006}
 </section>
 <div class="counter" id="counter">01 / 10</div>
 <a href="/sources.html" target="_blank" rel="noopener" aria-label="Sources and acknowledgements" title="Sources & acknowledgements" style="position:fixed;left:24px;bottom:28px;z-index:20;color:#e8c47d;font:11px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #e8c47d88;padding:7px 0">Sources & acknowledgements ↗</a>
-<div class="music-player" id="musicPlayer" hidden aria-label="Ethereal Earth Music official soundtrack"><iframe id="musicFrame" title="Winds of Varanasi by Ethereal Earth Music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<iframe id="musicFrame" title="Ethereal Earth Music soundtrack" aria-hidden="true" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none;border:0"></iframe>
 <div class="controls"><button class="control sound-toggle" id="soundToggle" aria-label="Turn ambient sound on" aria-pressed="false" title="Ambient sound: off">♫</button><button class="control" id="notesOpen" aria-label="Open presenter notes" title="Presenter notes (N)">N</button><button class="control" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button><button class="control" id="prev" aria-label="Previous slide" title="Previous (←)">←</button><button class="control" id="next" aria-label="Next slide" title="Next (→)">→</button></div>
 <div class="progress"><span id="bar"></span></div>
 <div class="modal" id="craftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalcard"><button class="close" id="modalClose" aria-label="Close">×</button><div class="kicker" id="modalKicker">Registered GI</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><p id="modalMeta"></p><a id="modalLink" target="_blank" rel="noopener">Open official registry record ↗</a></div></div>
@@ -352,17 +352,13 @@ const OFFICIAL_TRACK_URL="https://www.youtube-nocookie.com/embed/6LQ-a-KAsC8?aut
 let soundOn=false;
 function startAmbience(){
  const frame=document.getElementById("musicFrame");
- const player=document.getElementById("musicPlayer");
- if(!frame||!player)return false;
- player.hidden=false;
+ if(!frame)return false;
  frame.src=OFFICIAL_TRACK_URL;
  return true;
 }
 function stopAmbience(){
  const frame=document.getElementById("musicFrame");
- const player=document.getElementById("musicPlayer");
  if(frame)frame.src="about:blank";
- if(player)player.hidden=true;
 }
 function bell(){/* The official soundtrack continues uninterrupted between slides. */}
 document.getElementById("soundToggle").onclick=()=>{
