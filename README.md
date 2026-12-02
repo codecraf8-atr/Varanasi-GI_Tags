@@ -40,17 +40,18 @@ The root URL opens the presentation deck. Vercel deploys updates automatically f
 - Large projector-friendly type and high-contrast dark palette
 - Keyboard navigation, slide counter and progress bar
 - Separate presenter-notes window synchronised with the current slide
-- Clickable GI craft explorer with official registry application links
+- Clickable GI explorer with category filters and official registry application links
 - Six-step Gulabi Meenakari process explorer
 - Three-question visitor knowledge challenge
 - Schematic India → Uttar Pradesh → Varanasi locator (not a legal-boundary or artisan-cluster map)
 - Offline shell cache via `sw.js`
 - Reduced-motion support and responsive layout
 
-## GI references
+## Registered GI entries shown
 
-The presentation lists eight registered craft entries associated with Varanasi and links each card to its IP India application record:
+The deck includes 17 registered entries associated with Varanasi, grouped into three categories:
 
+**Crafts**
 - Banaras Brocades and Sarees — application 99
 - Varanasi Glass Beads — application 177
 - Banaras Gulabi Meenakari Craft — application 397
@@ -59,21 +60,44 @@ The presentation lists eight registered craft entries associated with Varanasi a
 - Varanasi Soft Stone Jali Work — application 556
 - Banaras Zardozi — application 620
 - Banaras Wood Carving — application 623
+- Banaras Hand Block Print — application 624
+- Banaras Metal Casting Craft — application 923
 
-Banaras Metal Casting is described as a craft tradition, not as a separately verified registered GI in this presentation.
+**Music**
+- Banaras Tabla — application 822
+- Banaras Shehnai — application 924
 
-Primary sources:
+**Food & agriculture**
+- Banaras Pan (Betel Leaf) — application 730
+- Banaras Lal Bharwamirch (Red Pickle Chilli) — application 823
+- Banaras Lal Peda — application 859
+- Banaras Tirangi Barfi — application 941
+- Banaras Thandai — application 1000
+
+Applications under examination are not described as registered GIs. These include Banaras Varakh (1160), Banaras Zari (1161) and Banaras Clay Craft (1218) in the registry records checked for this version.
+
+## Primary sources
+
 - [IP India: Registered GI list](https://ipindia.gov.in/pages/gi/track/registered-gi-list)
-- [IP India: Banaras Brocades and Sarees, application 99](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99)
-- [IP India: Varanasi Glass Beads, application 177](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/177)
-- [IP India: Banaras Gulabi Meenakari Craft, application 397](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397)
-- [IP India: Banaras Metal Repoussé Craft, application 398](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/398)
-- [IP India: Varanasi Wooden Lacquerware and Toys, application 457](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/457)
-- [IP India: Varanasi Soft Stone Jali Work, application 556](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/556)
-- [IP India: Banaras Zardozi, application 620](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/620)
-- [IP India: Banaras Wood Carving, application 623](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/623)
 - [District Varanasi: Produce](https://varanasi.nic.in/produce/)
+- [Application 99 · Banaras Brocades and Sarees](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99)
+- [Application 177 · Varanasi Glass Beads](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/177)
+- [Application 397 · Banaras Gulabi Meenakari Craft](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/397)
+- [Application 398 · Banaras Metal Repoussé Craft](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/398)
+- [Application 457 · Varanasi Wooden Lacquerware and Toys](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/457)
+- [Application 556 · Varanasi Soft Stone Jali Work](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/556)
+- [Application 620 · Banaras Zardozi](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/620)
+- [Application 623 · Banaras Wood Carving](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/623)
+- [Application 624 · Banaras Hand Block Print](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/624)
+- [Application 730 · Banaras Pan](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/730)
+- [Application 822 · Banaras Tabla](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/822)
+- [Application 823 · Banaras Lal Bharwamirch](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/823)
+- [Application 859 · Banaras Lal Peda](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/859)
+- [Application 923 · Banaras Metal Casting Craft](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/923)
+- [Application 924 · Banaras Shehnai](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/924)
+- [Application 941 · Banaras Tirangi Barfi](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/941)
+- [Application 1000 · Banaras Thandai](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1000)
 
 ## Image handling
 
-The presentation reuses the embedded exhibition images from `index.html` through a same-origin hidden frame. This avoids duplicating the large image payload in the presentation file. Keep `index.html` in the project when updating the deck.
+The presentation reuses the embedded exhibition images from `index.html` through a same-origin hidden frame. This avoids duplicating the large embedded image payload in the presentation file. Keep `index.html` in the project when updating the deck.
