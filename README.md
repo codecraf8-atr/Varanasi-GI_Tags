@@ -6,9 +6,9 @@ A projector-first exhibition experience about the Geographical Indication herita
 
 - Production site: https://varanasi-gi-tags.vercel.app/
 - Direct presentation: https://varanasi-gi-tags.vercel.app/presentation.html
-- Original long-form reference site: https://varanasi-gi-tags.vercel.app/index.html
+- Legacy image-source page: https://varanasi-gi-tags.vercel.app/index.html (retained to reuse the original embedded imagery; use the root presentation for the current verified GI collection)
 
-The root URL opens the presentation deck. Vercel deploys updates automatically from the `main` branch.
+The root URL opens the presentation deck. Vercel deploys updates automatically from the `main` branch. The older `index.html` is retained as the source of the original embedded images; its earlier written GI summary has not been revised, so use the presentation deck and its linked IP India records for current GI status.
 
 ## Projector setup
 
